@@ -5,7 +5,7 @@ DEBUG = True
 
 env = environ.Env()
 # reading env file
-environ.Env.read_env()
+environ.Env.read_env('/app/truck_signs_api/truck_signs_designs/settings/.env')
 
 SECRET_KEY= env("SECRET_KEY")
 DEBUG = True
