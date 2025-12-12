@@ -102,7 +102,7 @@ docker exec -it web python truck_signs_api/manage.py migrate
 
 ```bash
 enter in your webbrowser
-http://<your ip>
+http://<your ip>:8020/admin
 ```
 
 ## Usage
