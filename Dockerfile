@@ -1,9 +1,9 @@
-FROM python:3.9-slim AS build
+FROM python:3.9-slim
 
+# set work directory
 WORKDIR /app
 
-
-# System Dependencies zuerst
+# install system dependencies
 RUN apt-get update && apt-get install -y \
     build-essential \
     gcc \
@@ -14,14 +14,17 @@ RUN apt-get update && apt-get install -y \
     zlib1g-dev \
     libjpeg-dev \
     libfreetype6-dev \
+    netcat-openbsd \
     && rm -rf /var/lib/apt/lists/*
 
-# pip requirements installieren
-COPY truck_signs_api/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY truck_signs_api/truck_signs_designs/settings/.env /app/.env
+# install pip requirements
+COPY truck_signs_api/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
 
-# Rest des Codes
-COPY . .
+# copy all project files
+COPY truck_signs_api/ /app/truck_signs_api/
 
-CMD ["python", "truck_signs_api/manage.py", "runserver", "0.0.0.0:80"]
+EXPOSE 8000
+
+# use entrypoint 
+ENTRYPOINT ["/app/truck_signs_api/entrypoint.sh"]

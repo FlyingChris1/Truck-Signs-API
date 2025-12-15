@@ -12,63 +12,43 @@ This repository contains the backend service running inside a Docker container a
 ## Prerequisites
 
 - Docker engine
-- Postgre SQL
 
 ## Quickstart
-
-- Clone the repository
+1. Clone the repository.
 
 ```bash
 git clone https://github.com/FlyingChris1/Truck-Signs-API.git
 cd Truck-Signs-API
 ```
 
-- convert simple_env_config.env to .env
+2. convert simple_env_config.env to .env.
 
 ```bash
 cd truck_signs_api/truck_signs_designs/settings
 cp simple_env_config.env .env
 ```
 
-- Edit the .env with your credentials & information
+3. Edit the .env with your credentials & information.
 
 ```bash
+cd truck_signs_api/truck_signs_designs/settings
 nano .env
 ```
 
-- You need to fill following values
-
-```bash
-SECRET_KEY=
-DOCKER_SECRET_KEY=
-
-DB_NAME=
-DB_USER=
-DB_PASSWORD=
-DB_HOST=
-DB_PORT=
-
-DOCKER_DB_NAME=
-DOCKER_DB_USER=
-DOCKER_DB_PASSWORD=
-DOCKER_DB_HOST=
-DOCKER_DB_PORT=
-```
-
-- build your docker image
+4. build docker image.
 
 ```bash
 docker build -t <Your_image_name> .
 ```
 
-- Create your Docker-Network
+5. Create Docker-Network.
 
 ```bash
 docker network create <your_network_name>
 ```
 
 
-- build your database-container
+6. build your database-container.
 
 ```bash
 docker run -d \
@@ -81,7 +61,7 @@ docker run -d \
   postgres:15
 ```
 
-- build your django-container
+7. build your django-container.
 
 ```bash
 docker run -d \
@@ -92,13 +72,13 @@ docker run -d \
   <your_image_name>
 ```
 
-- migrate your database
+8. migrate your database.
 
 ```bash
 docker exec -it web python truck_signs_api/manage.py migrate
 ```
 
-- Check if it is up and running
+9. Check if it is up and running.
 
 ```bash
 enter in your webbrowser
